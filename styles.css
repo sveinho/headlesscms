@@ -9,26 +9,28 @@
   /* Applikasjonsfarger - Stramme og nøytrale */
   --bg-app: #f3f3f3;        
   --bg-card: #ffffff;
-  --text-main: #0f172a;     /* Mørk skifergrå (bedre for øynene enn ren sort) */
+  --text-main: #0f172a;     /* Mørk skifergrå (aktiv farge) */
   --text-muted: #475569;    /* Balansert nedtonet tekst (WCAG AA-kontrast) */
   --border-color: #e2e8f0;  
 
-  /* Oppdaterte tema-roller (Pastellfarger som matcher skiferblå og smaragd) */
-  --bg-standard-badge: #fda4af;  /* Myk rose/rød for Standard */
-  --bg-checklist-badge: #fde047; /* Klar, synlig gul for Sjekkliste */
-  --bg-template-badge: #6ee7b7;  /* Frisk mintgrønn for Mal */
+  /* Universelle fargekonvensjoner for interaksjon */
+  --bg-hover-universal: #f1f5f9;  /* Stilren, lys skifergrå hover-farge for ALT */
+  --border-hover-universal: #cbd5e1;
+  --color-tag-active: #0f172a;    /* Skiferblå for aktiv state */
+
+  /* Oppdaterte tema-roller (Harmoniserte pastellfarger for kategorier) */
+  --bg-standard-badge: #fda4af;  
+  --bg-checklist-badge: #fde047; 
+  --bg-template-badge: #6ee7b7;  
   
   /* Tekstfarger for badgene for å sikre topp lesbarhet (UU) */
   --text-standard-badge: #9f1239;
   --text-checklist-badge: #854d0e;
   --text-template-badge: #065f46;
 
-  /* Brytere, merkelapper og aksenter */
-  --color-tag-active: #0f172a;  /* Skiferblå for aktiv state */
+  /* Brytere og systemtokens */
   --bg-switch-off: #cbd5e1;     
-  --bg-switch-on: #6ee7b7;      
-  
-  /* System-tokens (flate rammer fremfor skygger for dokumentfølelse) */
+  --bg-switch-on: #0f172a;      /* Bryter bruker også den aktive skiferblå fargen */
   --shadow-sm: none;
   --shadow-md: none;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -149,10 +151,11 @@ button {
   transition: border-color 0.15s var(--ease-out), background-color 0.15s var(--ease-out);
 }
 
+/* Søkefeltet bruker den nye, rene hover-tonen ved fokus */
 #searchInput:focus,
 #searchInput.active-search {
-  background-color: #f0fdf4; 
-  border-color: #86efac;
+  background-color: var(--bg-hover-universal); 
+  border-color: var(--border-hover-universal);
   outline: none;
 }
 
@@ -206,14 +209,14 @@ button {
 
 .filter-btn:hover {
   color: var(--text-main);
-  border-bottom-color: var(--border-color); 
+  border-bottom-color: var(--border-hover-universal); 
 }
 
-/* Ny aktiv tilstand for filterknapper: Helt mørk skiferblå med hvit tekst */
+/* Aktiv tilstand: Helt mørk skiferblå med hvit tekst */
 .filter-btn.active {
-  background-color: #0f172a !important;
+  background-color: var(--color-tag-active) !important;
   color: #ffffff !important;
-  border-bottom-color: #0f172a !important;
+  border-bottom-color: var(--color-tag-active) !important;
   padding-left: 8px; 
   border-radius: 4px;
 }
@@ -305,17 +308,17 @@ button {
   transition: all 0.15s var(--ease-out);
 }
 
-/* Ny hover-tilstand: Lys, ren smaragdgrønn tone */
+/* Universell hover-stil på tagger */
 .global-tag-btn:hover {
-  background-color: #f0fdf4;
-  border-color: #86efac;
-  color: #166534;
+  background-color: var(--bg-hover-universal);
+  border-color: var(--border-hover-universal);
+  color: var(--text-main);
 }
 
-/* Ny aktiv tilstand: Skiferblå med hvit tekst */
+/* Aktiv tilstand: Skiferblå med hvit tekst */
 .global-tag-btn.active {
-  background-color: #0f172a;
-  border-color: #0f172a;
+  background-color: var(--color-tag-active);
+  border-color: var(--color-tag-active);
   color: #ffffff;
 }
 
@@ -344,10 +347,10 @@ article.filterable {
   transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
 }
 
-/* Kortene bruker den nye smaragdgrønne tonen ved hover */
+/* Kortene bruker nå den universelle, stilrene skifergrå tonen ved hover */
 article.filterable:not(:has(.full-content)):hover {
-  background-color: #f0fdf4; 
-  border-color: #86efac;     
+  background-color: var(--bg-hover-universal); 
+  border-color: var(--border-hover-universal);     
   cursor: pointer;
 }
 
@@ -419,10 +422,11 @@ mark {
   align-items: center;
 }
 
+/* 'Neste steg'-knappen er tonet ned til den universelle stilen for å ikke krasje */
 .next-step-btn {
-  background: #f0fdf4;
-  color: #166534;
-  border: 1px solid #bbf7d0;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
   padding: 10px 20px;
   border-radius: 6px;
   font-weight: 600;
@@ -433,12 +437,12 @@ mark {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  transition: background-color 0.15s, border-color 0.15s;
+  transition: all 0.15s;
 }
 
 .next-step-btn:hover {
-  background: #dcfce7;
-  border-color: #86efac;
+  background: var(--bg-hover-universal);
+  border-color: var(--border-hover-universal);
 }
 
 .share-btn,
@@ -451,12 +455,12 @@ mark {
   font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s;
+  transition: all 0.15s;
 }
 
 .share-btn:hover {
-  background: #f1f5f9;
-  border-color: #cbd5e1;
+  background: var(--bg-hover-universal);
+  border-color: var(--border-hover-universal);
 }
 
 .close-article-btn {
@@ -488,13 +492,14 @@ mark {
   font-size: 0.75rem;
   text-transform: none; 
   letter-spacing: normal;
-  transition: background-color 0.15s var(--ease-out), border-color 0.15s var(--ease-out);
+  transition: all 0.15s var(--ease-out);
 }
 
+/* Tagger i bunnen følger også den universelle hover-fargen */
 .article-tags-bottom .badge:hover {
-  background-color: #f0fdf4;
-  border-color: #86efac;
-  color: #166534;
+  background-color: var(--bg-hover-universal);
+  border-color: var(--border-hover-universal);
+  color: var(--text-main);
   cursor: pointer; 
 }
 
@@ -558,7 +563,7 @@ mark {
 
 .markdown-body th {
   font-weight: 700;
-  background-color: #f8fafc;
+  background-color: var(--bg-hover-universal); /* Tabelloverskrifter bruker også felles hover-tone */
   color: var(--text-main);
   border-top: 1px solid var(--border-color);
 }
@@ -569,7 +574,7 @@ mark {
 
 .markdown-body code {
   font-family: var(--font-mono);
-  background-color: #f1f5f9;
+  background-color: var(--bg-hover-universal);
   color: #0f172a;
   padding: 0.2em 0.4em;
   font-size: 85%;
@@ -635,10 +640,10 @@ mark {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  transition: background-color 0.15s, border-color 0.15s;
+  transition: all 0.15s;
 }
 
 .primary-btn:hover {
-  background: #f1f5f9;
-  border-color: #cbd5e1;
+  background: var(--bg-hover-universal);
+  border-color: var(--border-hover-universal);
 }
