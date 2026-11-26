@@ -10,19 +10,23 @@
   --bg-app: #f3f3f3;        
   --bg-card: #ffffff;
   --text-main: #0f172a;     /* Mørk skifergrå (bedre for øynene enn ren sort) */
-  --text-muted: #475569;    /* Balansert nedtonet tekst som oppfyller WCAG AA-kontrast kravene */
+  --text-muted: #475569;    /* Balansert nedtonet tekst (WCAG AA-kontrast) */
   --border-color: #e2e8f0;  
 
-  /* Tema-roller */
-  --bg-standard-badge: #f0447d;
-  --bg-checklist-badge: #eab308;
-  --bg-template-badge: #14b8a6;
+  /* Oppdaterte tema-roller (Pastellfarger som matcher skiferblå og smaragd) */
+  --bg-standard-badge: #fda4af;  /* Myk rose/rød for Standard */
+  --bg-checklist-badge: #fde047; /* Klar, synlig gul for Sjekkliste */
+  --bg-template-badge: #6ee7b7;  /* Frisk mintgrønn for Mal */
+  
+  /* Tekstfarger for badgene for å sikre topp lesbarhet (UU) */
+  --text-standard-badge: #9f1239;
+  --text-checklist-badge: #854d0e;
+  --text-template-badge: #065f46;
 
   /* Brytere, merkelapper og aksenter */
-  --color-tag-active: #fef08a; 
-  --text-tag-active: #854d0e;  /* Mørk tekst til gul bakgrunn for universell utforming */
-  --bg-switch-off: #cbd5e1;    /* Byttet om slik at 'off' er nøytral grå... */
-  --bg-switch-on: #fef08a;     /* ...og 'on' lyser opp */
+  --color-tag-active: #0f172a;  /* Skiferblå for aktiv state */
+  --bg-switch-off: #cbd5e1;     
+  --bg-switch-on: #6ee7b7;      
   
   /* System-tokens (flate rammer fremfor skygger for dokumentfølelse) */
   --shadow-sm: none;
@@ -53,7 +57,7 @@ body {
 /* Universell fokus-stil for bedre tastaturnavigasjon */
 button:focus-visible, 
 input:focus-visible {
-  outline: 2px solid var(--bg-template-badge);
+  outline: 2px solid var(--text-main);
   outline-offset: 2px;
 }
 
@@ -197,7 +201,7 @@ button {
   font-weight: 600;
   text-align: left;
   cursor: pointer;
-  transition: color 0.15s var(--ease-out), border-color 0.15s var(--ease-out);
+  transition: all 0.15s var(--ease-out);
 }
 
 .filter-btn:hover {
@@ -205,10 +209,14 @@ button {
   border-bottom-color: var(--border-color); 
 }
 
-.filter-btn[data-track="all"].active { border-bottom-color: var(--text-main); color: var(--text-main); }
-.filter-btn[data-track="standard"].active { border-bottom-color: var(--bg-standard-badge); color: var(--text-main); }
-.filter-btn[data-track="checklist"].active { border-bottom-color: var(--bg-checklist-badge); color: var(--text-main); }
-.filter-btn[data-track="template"].active { border-bottom-color: var(--bg-template-badge); color: var(--text-main); }
+/* Ny aktiv tilstand for filterknapper: Helt mørk skiferblå med hvit tekst */
+.filter-btn.active {
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+  border-bottom-color: #0f172a !important;
+  padding-left: 8px; 
+  border-radius: 4px;
+}
 
 /* ==========================================================================
    6. VISIBILITY TOGGLE SWITCH SYSTEM
@@ -294,22 +302,25 @@ button {
   cursor: pointer;
   padding: 6px 10px;
   font-size: 0.75rem;
-  transition: background-color 0.15s var(--ease-out), border-color 0.15s var(--ease-out);
+  transition: all 0.15s var(--ease-out);
 }
 
+/* Ny hover-tilstand: Lys, ren smaragdgrønn tone */
 .global-tag-btn:hover {
-  background-color: #f1f5f9;
-  border-color: #cbd5e1;
+  background-color: #f0fdf4;
+  border-color: #86efac;
+  color: #166534;
 }
 
+/* Ny aktiv tilstand: Skiferblå med hvit tekst */
 .global-tag-btn.active {
-  background: var(--color-tag-active);
-  border-color: #eab308;
-  color: var(--text-tag-active); 
+  background-color: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
 }
 
 .global-tag-btn.tag-suggestion-highlight {
-  background-color: #fef08a !important; 
+  background-color: #fde047 !important; 
   border-color: #eab308 !important;     
   color: #854d0e !important;          
 }
@@ -327,15 +338,16 @@ article.filterable {
   width: 100%;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-top: 3px solid #cbd5e1; 
+  border-top: 4px solid #cbd5e1; 
   border-radius: 6px; 
   padding: 28px;
   transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
 }
 
+/* Kortene bruker den nye smaragdgrønne tonen ved hover */
 article.filterable:not(:has(.full-content)):hover {
-  background-color: #f8fafc; 
-  border-color: #cbd5e1;     
+  background-color: #f0fdf4; 
+  border-color: #86efac;     
   cursor: pointer;
 }
 
@@ -345,48 +357,40 @@ article.filterable:has(.full-content) {
   cursor: default; 
 }
 
-.article-header {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 16px;
+/* Toppstriper basert på kategori */
+article.filterable[data-track="standard"] { border-top-color: var(--bg-standard-badge); }
+article.filterable[data-track="checklist"] { border-top-color: var(--bg-checklist-badge); }
+article.filterable[data-track="template"] { border-top-color: var(--bg-template-badge); }
+
+/* Dynamiske merkelapper (Badges) inni kortene som matcher toppstripene */
+article.filterable[data-track="standard"] .badge { 
+  background-color: #fff1f2; 
+  color: var(--text-standard-badge); 
+  border-color: #fecdd3; 
 }
 
-@media (min-width: 640px) {
-  .article-header {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-start;
-  }
+article.filterable[data-track="checklist"] .badge { 
+  background-color: #fef9c3; 
+  color: var(--text-checklist-badge); 
+  border-color: #fef08a; 
 }
 
-.article-header h2 {
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text-main);
-}
-
-.article-title-clickable:hover {
-  text-decoration: underline;
+article.filterable[data-track="template"] .badge { 
+  background-color: #ecfdf5; 
+  color: var(--text-template-badge); 
+  border-color: #a7f3d0; 
 }
 
 .badge {
   display: inline-block;
   padding: 4px 10px;
   font-size: 0.7rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   border-radius: 4px; 
-  background: #f1f5f9;
-  color: var(--text-muted);
   border: 1px solid var(--border-color);
 }
-
-article.filterable[data-track="standard"] { border-top-color: var(--bg-standard-badge); }
-article.filterable[data-track="checklist"] { border-top-color: var(--bg-checklist-badge); }
-article.filterable[data-track="template"] { border-top-color: var(--bg-template-badge); }
 
 .abstract-text {
   color: #334155;
@@ -396,7 +400,7 @@ article.filterable[data-track="template"] { border-top-color: var(--bg-template-
 }
 
 mark {
-  background: #fef08a; 
+  background: #fde047; 
   color: #854d0e;
   padding: 0 2px;
   border-radius: 2px;
@@ -488,8 +492,9 @@ mark {
 }
 
 .article-tags-bottom .badge:hover {
-  background-color: #f1f5f9;
-  border-color: #cbd5e1;
+  background-color: #f0fdf4;
+  border-color: #86efac;
+  color: #166534;
   cursor: pointer; 
 }
 
