@@ -18,12 +18,6 @@
   --border-hover-universal: #cbd5e1;
   --color-tag-active: #0f172a;    /* Skiferblå for aktiv state */
 
-  
-  /* Tekstfarger for badgene for å sikre topp lesbarhet (UU) */
-  --text-standard-badge: #9f1239;
-  --text-checklist-badge: #854d0e;
-  --text-template-badge: #065f46;
-
   /* Brytere og systemtokens */
   --bg-switch-off: #cbd5e1;     
   --bg-switch-on: #0f172a;      /* Bryter bruker også den aktive skiferblå fargen */
