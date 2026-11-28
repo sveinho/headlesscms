@@ -402,6 +402,33 @@ color: #0369a1;
 padding: 0 4px;
 border-radius: 3px;
 }
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  display: inline-block; /* Sørger for at understrekingen matcher tekstens bredde */
+  position: relative;
+}
+
+/* Definerer selve linjen under tittelen */
+.card-title::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0); /* Skjult som standard */
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background-color: var(--text-main); /* Bruker hovedtekstfargen din */
+  transform-origin: bottom left; /* Animerer fra venstre mot høyre */
+  transition: transform 0.2s var(--ease-out);
+}
+
+/* Trigger understrekingen når hele kortet hovres */
+article.filterable:not(:has(.full-content)):hover .card-title::after {
+  transform: scaleX(1); /* Viser linjen i full bredde */
+}
+
 /* ==========================================================================
 9. ACTIONS AREA & FOOTER UTILITIES
 ========================================================================== */
