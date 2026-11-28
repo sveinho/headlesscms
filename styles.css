@@ -350,30 +350,6 @@ article.filterable:has(.full-content) {
   cursor: default; 
 }
 
-/* Toppstriper basert på kategori */
-article.filterable[data-track="standard"] { border-top-color: var(--bg-standard-badge); }
-article.filterable[data-track="checklist"] { border-top-color: var(--bg-checklist-badge); }
-article.filterable[data-track="template"] { border-top-color: var(--bg-template-badge); }
-
-/* Dynamiske merkelapper (Badges) inni kortene som matcher toppstripene */
-article.filterable[data-track="standard"] .badge { 
-  background-color: #fff1f2; 
-  color: var(--text-standard-badge); 
-  border-color: #fecdd3; 
-}
-
-article.filterable[data-track="checklist"] .badge { 
-  background-color: #fef9c3; 
-  color: var(--text-checklist-badge); 
-  border-color: #fef08a; 
-}
-
-article.filterable[data-track="template"] .badge { 
-  background-color: #ecfdf5; 
-  color: var(--text-template-badge); 
-  border-color: #a7f3d0; 
-}
-
 .badge {
   display: inline-block;
   padding: 4px 10px;
