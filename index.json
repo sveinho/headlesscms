@@ -2,7 +2,7 @@
   {
     "@id": "navigating-kit",
     "track": "info",
-    "discipline": "Information",
+    "discipline": "Open/Close",
     "order": "1",
     "name": "Navigating the support kit",
     "description": "First you will need to choose a learning path to get started. Choose the one that aligns best with your relevant role: researcher, manager or trainer. The same topic can often be described within all three learning paths and based on this: You should limit your search or widening it to include the wanted learning paths (either one or all). You will need to use three or more letters in a search. All modules are interactive and can be opened or closed according to your preference. Hopefully, this is enough information to navigate this resource. Lets get started.",
@@ -17,7 +17,7 @@
   {
     "@id": "context-managers",
     "track": "checklist",
-    "discipline": "Checklist #1",
+    "discipline": "Open/Close",
     "order": "1",
     "name": "Defining context (data governance for a TDR/A)",
     "description": "Morbi convallis auctor augue quis pharetra. Vestibulum convallis ligula sed fringilla facilisis. Cras dignissim condimentum mauris, et pellentesque tortor pharetra ac. Morbi dignissim facilisis elit id consequat. Donec sollicitudin dictum arcu eu euismod. Curabitur in odio ac mi semper tincidunt. Morbi venenatis, elit id rhoncus maximus, enim lorem tristique nulla, vitae tristique ante libero non nibh. Vivamus sed euismod risus.",
@@ -32,7 +32,7 @@
   {
     "@id": "standards-managers",
     "track": "template",
-    "discipline": "Template #1",
+    "discipline": "Open/Close",
     "order": "1",
     "name": "Defining data standards (data governance for TDR/A)",
     "description": "Morbi convallis auctor augue quis pharetra. Vestibulum convallis ligula sed fringilla facilisis. Cras dignissim condimentum mauris, et pellentesque tortor pharetra ac. Morbi dignissim facilisis elit id consequat. Donec sollicitudin dictum arcu eu euismod. Curabitur in odio ac mi semper tincidunt. Morbi venenatis, elit id rhoncus maximus, enim lorem tristique nulla, vitae tristique ante libero non nibh. Vivamus sed euismod risus.",
@@ -47,7 +47,7 @@
   {
     "@id": "roles-managers",
     "track": "tool",
-    "discipline": "Tools Module #1",
+    "discipline": "Open/Close",
     "order": "1",
     "name": "Defining roles and competence (data governance for TDR/A)",
     "description": "Morbi convallis auctor augue quis pharetra. Vestibulum convallis ligula sed fringilla facilisis. Cras dignissim condimentum mauris, et pellentesque tortor pharetra ac. Morbi dignissim facilisis elit id consequat. Donec sollicitudin dictum arcu eu euismod. Curabitur in odio ac mi semper tincidunt. Morbi venenatis, elit id rhoncus maximus, enim lorem tristique nulla, vitae tristique ante libero non nibh. Vivamus sed euismod risus.",
@@ -62,7 +62,7 @@
   {
     "@id": "legal-managers",
     "track": "format",
-    "discipline": "Format Module #1",
+    "discipline": "Open/Close",
     "order": "1",
     "name": "Defining Legal & Ethical aspects (data governance for TDR/A)",
     "description": "Morbi convallis auctor augue quis pharetra. Vestibulum convallis ligula sed fringilla facilisis. Cras dignissim condimentum mauris, et pellentesque tortor pharetra ac. Morbi dignissim facilisis elit id consequat. Donec sollicitudin dictum arcu eu euismod. Curabitur in odio ac mi semper tincidunt. Morbi venenatis, elit id rhoncus maximus, enim lorem tristique nulla, vitae tristique ante libero non nibh. Vivamus sed euismod risus.",
@@ -77,7 +77,7 @@
   {
     "@id": "requirements-deposits-managers",
     "track": "standard",
-    "discipline": "Standard Module #1",
+    "discipline": "Open/Close",
     "order": "1",
     "name": "Defining recommendations and requirements for deposits",
     "description": "Morbi convallis auctor augue quis pharetra. Vestibulum convallis ligula sed fringilla facilisis. Cras dignissim condimentum mauris, et pellentesque tortor pharetra ac. Morbi dignissim facilisis elit id consequat. Donec sollicitudin dictum arcu eu euismod. Curabitur in odio ac mi semper tincidunt. Morbi venenatis, elit id rhoncus maximus, enim lorem tristique nulla, vitae tristique ante libero non nibh. Vivamus sed euismod risus.",
@@ -92,7 +92,7 @@
   {
     "@id": "data-management-researchers",
     "track": "workflow",
-    "discipline": "Workflow Module #1",
+    "discipline": "Open/Close",
     "order": "1",
     "name": "Planning reuse and data sharing in research projects",
     "description": "Morbi convallis auctor augue quis pharetra. Vestibulum convallis ligula sed fringilla facilisis. Cras dignissim condimentum mauris, et pellentesque tortor pharetra ac. Morbi dignissim facilisis elit id consequat. Donec sollicitudin dictum arcu eu euismod. Curabitur in odio ac mi semper tincidunt. Morbi venenatis, elit id rhoncus maximus, enim lorem tristique nulla, vitae tristique ante libero non nibh. Vivamus sed euismod risus.",
@@ -110,7 +110,7 @@
   {
     "@id": "data-sharing-researchers",
     "track": "managers",
-    "discipline": "Manager Module #7",
+    "discipline": "Open/Close",
     "order": "1",
     "name": "Deciding on a repository for your research data",
     "description": "Morbi convallis auctor augue quis pharetra. Vestibulum convallis ligula sed fringilla facilisis. Cras dignissim condimentum mauris, et pellentesque tortor pharetra ac. Morbi dignissim facilisis elit id consequat. Donec sollicitudin dictum arcu eu euismod. Curabitur in odio ac mi semper tincidunt. Morbi venenatis, elit id rhoncus maximus, enim lorem tristique nulla, vitae tristique ante libero non nibh. Vivamus sed euismod risus.",
@@ -125,7 +125,7 @@
   {
     "@id": "preservation-researchers",
     "track": "checklist",
-    "discipline": "Checklists Module #2",
+    "discipline": "Open/Close",
     "order": "2",
     "name": "Aligning data to community norms",
     "description": "Morbi convallis auctor augue quis pharetra. Vestibulum convallis ligula sed fringilla facilisis. Cras dignissim condimentum mauris, et pellentesque tortor pharetra ac. Morbi dignissim facilisis elit id consequat. Donec sollicitudin dictum arcu eu euismod. Curabitur in odio ac mi semper tincidunt. Morbi venenatis, elit id rhoncus maximus, enim lorem tristique nulla, vitae tristique ante libero non nibh. Vivamus sed euismod risus.",
@@ -140,7 +140,7 @@
   {
     "@id": "preparing-researchers",
     "track": "checklist",
-    "discipline": "Checklists Module #3",
+    "discipline": "Open/Close",
     "order": "3",
     "name": "Preparing deposits - file formats and technical data quality",
     "description": "Morbi convallis auctor augue quis pharetra. Vestibulum convallis ligula sed fringilla facilisis. Cras dignissim condimentum mauris, et pellentesque tortor pharetra ac. Morbi dignissim facilisis elit id consequat. Donec sollicitudin dictum arcu eu euismod. Curabitur in odio ac mi semper tincidunt. Morbi venenatis, elit id rhoncus maximus, enim lorem tristique nulla, vitae tristique ante libero non nibh. Vivamus sed euismod risus.",
