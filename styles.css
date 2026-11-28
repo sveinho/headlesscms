@@ -18,10 +18,6 @@
   --border-hover-universal: #cbd5e1;
   --color-tag-active: #0f172a;    /* Skiferblå for aktiv state */
 
-  /* Oppdaterte tema-roller (Harmoniserte pastellfarger for kategorier) */
-  --bg-standard-badge: #fda4af;  
-  --bg-checklist-badge: #fde047; 
-  --bg-template-badge: #6ee7b7;  
   
   /* Tekstfarger for badgene for å sikre topp lesbarhet (UU) */
   --text-standard-badge: #9f1239;
