@@ -1,0 +1,468 @@
+/* ==========================================================================
+   1. DESIGN TOKENS & BASE RESETS
+   ========================================================================== */
+:root {
+  /* Typografi */
+  --font-main: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Fargepalett (Stram, nøytral skifer) */
+  --bg-app: #f3f3f3;        
+  --bg-card: #ffffff;
+  --text-main: #0f172a;     
+  --text-muted: #475569;    
+  --border-color: #e2e8f0;  
+
+  /* Interaksjon & Tilstander */
+  --bg-hover: #f1f5f9;  
+  --border-hover: #cbd5e1;
+  --color-active: #0f172a;    
+
+  /* Brytere & Animasjon */
+  --bg-switch-off: #cbd5e1;     
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, ::before, ::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg-app);
+  color: var(--text-main);
+  line-height: 1.6;
+  padding-bottom: 60px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Universell fokus-stil */
+:focus-visible {
+  outline: 2px solid var(--text-main);
+  outline-offset: 2px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.hidden { display: none !important; }
+.invisible { opacity: 0 !important; pointer-events: none !important; }
+
+/* ==========================================================================
+   2. LAYOUT & HEADER ARCHITECTURE
+   ========================================================================== */
+.layout-container {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  gap: 40px;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.control-panel {
+  position: sticky;
+  top: 40px;
+  height: fit-content;
+}
+
+@media (max-width: 768px) {
+  .layout-container {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px 16px;
+  }
+  .control-panel { position: static; }
+}
+
+.main-header {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  padding: 60px 24px;
+  text-align: center;
+
+  & h1 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+  }
+
+  & p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+/* ==========================================================================
+   3. CONTROLS, SEARCH & FILTER FACETS
+   ========================================================================== */
+.search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+#searchInput {
+  width: 100%;
+  padding: 12px 40px 12px 14px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  border: 1px solid var(--border-color);
+  border-radius: 6px; 
+  background: var(--bg-card);
+  color: var(--text-main);
+  transition: background-color 0.15s var(--ease-out), border-color 0.15s var(--ease-out);
+
+  &:focus, &.active-search {
+    background-color: var(--bg-hover); 
+    border-color: var(--border-hover);
+    outline: none;
+  }
+}
+
+#resetSearchBtn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+
+  &:hover { color: var(--text-main); }
+}
+
+.search-counter {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-family: var(--font-mono); 
+}
+
+.filter-buttons-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.filter-btn {
+  padding: 8px 4px;
+  font-size: 0.95rem;
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  border-bottom: 3px solid transparent; 
+  font-weight: 600;
+  text-align: left;
+  transition: all 0.15s var(--ease-out);
+
+  &:hover {
+    color: var(--text-main);
+    border-bottom-color: var(--border-hover); 
+  }
+
+  &.active {
+    background-color: var(--color-active) !important;
+    color: #ffffff !important;
+    border-bottom-color: var(--color-active) !important;
+    padding-left: 8px; 
+    border-radius: 4px;
+  }
+}
+
+/* ==========================================================================
+   4. TOGGLE SWITCH & TAG CLOUD
+   ========================================================================== */
+.toggle-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.toggle-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  user-select: none;
+}
+
+.switch-track {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 22px;
+
+  & input { opacity: 0; width: 0; height: 0; }
+}
+
+.switch-slider {
+  position: absolute;
+  inset: 0;
+  background-color: var(--bg-switch-off);
+  border-radius: 9999px;
+  transition: background-color 0.15s var(--ease-out);
+
+  &::before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.15s var(--ease-out);
+  }
+
+  .switch-track input:checked + & {
+    background-color: var(--color-active);
+    
+    &::before { transform: translateX(20px); }
+  }
+}
+
+.global-tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+  max-height: 500px;
+  transition: max-height 0.2s var(--ease-out), opacity 0.15s ease;
+}
+
+/* Felles base for alle tagger/badges */
+.badge, .global-tag-btn {
+  display: inline-block;
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 4px; 
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-main);
+  transition: all 0.15s var(--ease-out);
+}
+
+.global-tag-btn:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--border-hover);
+}
+
+.global-tag-btn.active {
+  background-color: var(--color-active);
+  border-color: var(--color-active);
+  color: #ffffff;
+}
+
+.global-tag-btn.tag-suggestion-highlight {
+  background-color: #fde047 !important; 
+  border-color: #eab308 !important;     
+  color: #854d0e !important;          
+}
+
+/* ==========================================================================
+   5. FILTERABLE CARDS & TYPOGRAPHY
+   ========================================================================== */
+.modules-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 10px;
+}
+
+article.filterable {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-top: 4px solid #cbd5e1; 
+  border-radius: 6px; 
+  padding: 28px;
+  transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+
+  &:not(:has(.full-content)):hover {
+    background-color: var(--bg-hover); 
+    border-color: var(--border-hover);     
+    cursor: pointer;
+  }
+
+  &:has(.full-content) { cursor: default; }
+}
+
+.abstract-text {
+  color: #334155;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+mark {
+  background: #fde047; 
+  color: #854d0e;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+.article-tags-bottom {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 8px;
+
+  & .badge:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--border-hover);
+  }
+}
+
+/* ==========================================================================
+   6. BUTTONS & ACTIONS
+   ========================================================================== */
+.learning-path-actions {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Standardiserte knapper */
+.primary-btn, .next-step-btn, .share-btn, .close-article-btn {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+  white-space: nowrap;
+  transition: all 0.15s;
+
+  &:hover {
+    background: var(--bg-hover);
+    border-color: var(--border-hover);
+  }
+}
+
+.primary-btn, .next-step-btn {
+  width: 240px; 
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.close-article-btn {
+  color: #dc2626;
+  border-color: #fecaa3;
+  background: #fff5f5;
+
+  &:hover {
+    background: #fee2e2;
+    border-color: #fca5a5;
+  }
+}
+
+.pagination-bar {
+  display: flex;
+  justify-content: center; 
+  margin-top: 40px;
+  padding: 20px 0;
+}
+
+/* ==========================================================================
+   7. MARKDOWN RENDERER (CONTENT)
+   ========================================================================== */
+.markdown-body {
+  color: #334155;
+
+  & p { margin-bottom: 1.25rem; }
+
+  & h1, & h2, & h3, & h4 {
+    font-weight: 700;
+    color: var(--text-main);
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  & h1 { font-size: 1.6rem; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; }
+  & h2 { font-size: 1.35rem; }
+  & h3 { font-size: 1.15rem; }
+  & > *:first-child { margin-top: 0 !important; }
+  & ul, & ol { margin-bottom: 1.25rem; padding-left: 1.5rem; }
+  & li { margin-bottom: 0.4rem; }
+
+  & table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  & th, & td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  & th {
+    font-weight: 700;
+    background-color: var(--bg-hover); 
+    border-top: 1px solid var(--border-color);
+  }
+
+  & tr:nth-child(even) { background-color: #fdfdfd; }
+
+  & code {
+    font-family: var(--font-mono);
+    background-color: var(--bg-hover);
+    color: #0f172a;
+    padding: 0.2em 0.4em;
+    font-size: 85%;
+    border-radius: 4px;
+  }
+
+  & pre {
+    padding: 1.25rem;
+    overflow-x: auto;
+    margin-bottom: 1.25rem;
+background-color: #0f172a;
+border: 1px solid #1e293b;
+border-radius: 6px;
+& code {
+background-color: transparent;
+color: #e2e8f0;
+padding: 0;
+font-size: 0.85rem;
+}
+}
+}
+/* Animasjon */
+@keyframes fadeInContent {
+from { opacity: 0; transform: translateY(4px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.full-content {
+animation: fadeInContent 0.2s var(--ease-out) forwards;
+will-change: opacity, transform;
+}
