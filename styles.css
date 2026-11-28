@@ -331,31 +331,43 @@ button {
 /* ==========================================================================
    8. FILTERABLE ARTICLE CARDS (BENTO / CARDLESS DESIGN)
    ========================================================================== */
+/* ==========================================================================
+   8. FILTERABLE ARTICLE CARDS (STABLET I HØYDEN)
+   ========================================================================== */
 .modules-grid {
-  display: grid; /* Endret fra Flex til Grid for perfekt struktur */
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  display: flex;
+  flex-direction: column; /* Legger kortene stabilt under hverandre */
   gap: 20px;
   margin-top: 10px;
+  max-width: 800px;       /* Setter en maksbredde så linjene ikke blir for lange å lese */
 }
 
 article.filterable {
   width: 100%;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-top: none; /* Fjernet den tunge topp-borden */
-  border-radius: 10px; /* Mer tidsriktig avrunding */
+  border-top: none; 
+  border-radius: 10px; 
   padding: 24px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 12px;
   transition: border-color 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out);
 
   &:not(:has(.full-content)):hover {
-    background-color: var(--bg-card); /* Beholder ren farge, men legger til dybde */
+    background-color: var(--bg-card); 
     border-color: var(--border-hover-universal);     
     cursor: pointer;
     box-shadow: var(--shadow-md);
   }
+
+  &:has(.full-content) {
+    background-color: var(--bg-card); 
+    border-color: var(--border-color);
+    cursor: default; 
+  }
+}
+
 
   &:has(.full-content) {
     grid-column: 1 / -1; /* Ekspandert kort tar full bredde i gridet automatisk! */
